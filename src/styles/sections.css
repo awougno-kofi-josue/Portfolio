@@ -72,11 +72,20 @@
   max-width: 16ch;
 }
 
+.hero-headline {
+  font-family: var(--font-mono);
+  font-size: clamp(0.78rem, 1.4vw, 0.92rem);
+  letter-spacing: 0.04em;
+  color: var(--text);
+  margin-top: 1rem;
+  max-width: 42ch;
+}
+
 .hero-role {
   font-family: var(--font-mono);
   font-size: clamp(1rem, 2vw, 1.25rem);
   color: var(--text-dim);
-  margin-top: 1.1rem;
+  margin-top: 0.7rem;
   min-height: 1.6em;
 }
 
@@ -98,6 +107,43 @@
   flex-wrap: wrap;
   gap: 0.9rem;
   margin-top: 2.4rem;
+}
+
+.orcid-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-top: 1.6rem;
+  padding: 0.5rem 0.85rem;
+  min-height: 44px;
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--text-dim);
+  background: var(--bg-raised);
+  transition: color 160ms var(--ease), background 160ms var(--ease);
+}
+
+.orcid-badge svg {
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.orcid-badge-label {
+  color: var(--text-faint);
+}
+
+.orcid-badge-id {
+  color: var(--text);
+  letter-spacing: 0.02em;
+}
+
+.orcid-badge:hover {
+  color: var(--accent);
+  background: var(--bg-elevated);
+}
+
+.orcid-badge:hover .orcid-badge-id {
+  color: var(--accent);
 }
 
 .hero-portrait {
@@ -207,6 +253,45 @@
 .skills-block .eyebrow {
   display: block;
   margin-bottom: 1.1rem;
+}
+
+.skill-groups {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.skill-group {
+  min-width: 0;
+  padding: 1.1rem 1.2rem;
+  background: var(--bg-raised);
+}
+
+.skill-group:first-child {
+  grid-column: 1 / -1;
+}
+
+.skill-group-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+  margin-bottom: 0.7rem;
+}
+
+.skill-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.skill-tag {
+  font-size: 0.84rem;
+  color: var(--text);
+  padding: 0.3rem 0.65rem;
+  background: var(--bg-elevated);
 }
 
 .skills-matrix {
@@ -376,93 +461,191 @@
   max-width: 52ch;
 }
 
-.project-featured {
-  background: var(--bg-elevated);
-  padding: clamp(1.8rem, 4vw, 2.8rem);
-  margin-bottom: 3rem;
+.project-intro {
+  max-width: 66ch;
+  margin-bottom: 2rem;
 }
 
-.project-featured .eyebrow {
-  display: block;
-  margin-bottom: 0.8rem;
+.project-filters {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-bottom: 2rem;
 }
 
-.project-featured h3 {
-  font-size: 1.5rem;
-  max-width: 28ch;
-}
-
-.project-featured .tag {
+.filter-btn {
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  color: var(--accent-dim);
-  display: inline-block;
-  margin-top: 0.9rem;
-}
-
-.project-featured p {
+  min-height: 44px;
+  padding: 0.55rem 1rem;
   color: var(--text-dim);
-  margin-top: 1rem;
-  max-width: 60ch;
+  background: var(--bg-elevated);
+  border: 1px solid transparent;
+  transition: color 160ms var(--ease), background 160ms var(--ease), border-color 160ms var(--ease);
 }
 
-.project-list {
+.filter-btn:hover {
+  color: var(--text);
+  border-color: var(--accent-dim);
+}
+
+.filter-btn.active {
+  color: var(--accent-contrast);
+  background: var(--accent);
+}
+
+.project-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.project-card {
   display: flex;
   flex-direction: column;
-  gap: 2.2rem;
-  counter-reset: project;
-}
-
-.project-row {
-  display: grid;
-  grid-template-columns: minmax(0, 17rem) 1fr;
-  gap: 1.5rem;
+  gap: 0.75rem;
+  min-width: 0;
+  padding: clamp(1.4rem, 2.6vw, 1.9rem);
+  background: var(--bg-elevated);
   transition: transform 220ms var(--ease);
 }
 
-.project-row:hover {
-  transform: translateX(0.4rem);
+.project-card:hover {
+  transform: translateY(-2px);
 }
 
-.project-row h3 {
-  font-size: 1.05rem;
-  font-weight: 600;
-  font-family: var(--font-body);
+.project-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.8rem;
+  flex-wrap: wrap;
 }
 
-.project-row h3::before {
-  counter-increment: project;
-  content: counter(project, decimal-leading-zero);
-  display: block;
+.project-domain {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.68rem;
   letter-spacing: 0.12em;
-  color: var(--accent-dim);
-  margin-bottom: 0.45rem;
-  font-weight: 400;
-}
-
-.project-row .tag {
-  font-family: var(--font-mono);
-  font-size: 0.74rem;
+  text-transform: uppercase;
   color: var(--text-faint);
-  display: block;
-  margin-top: 0.3rem;
 }
 
-.project-row p {
+.project-category {
+  font-family: var(--font-mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  padding: 0.15rem 0.45rem;
+  background: var(--accent-tint);
+}
+
+.project-card h3 {
+  font-size: 1.16rem;
+  font-family: var(--font-body);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.project-role {
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  color: var(--accent-dim);
+}
+
+.project-problem {
   color: var(--text-dim);
-  max-width: 52ch;
+  font-size: 0.94rem;
 }
 
-.project-row .external-link {
-  margin-top: 0.8rem;
+.project-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: auto;
+  padding-top: 0.6rem;
+  font-size: 0.84rem;
+  color: var(--text-dim);
+}
+
+.project-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.2rem;
+  padding-top: 0.4rem;
+}
+
+.project-links .external-link {
+  min-height: 44px;
+  align-items: center;
+}
+
+.project-empty {
+  padding: 2rem;
+  color: var(--text-dim);
+  background: var(--bg-elevated);
 }
 
 .cert-intro {
   color: var(--text-dim);
   max-width: 56ch;
   margin-bottom: 2.4rem;
+}
+
+.courses-block {
+  margin-bottom: 2.8rem;
+}
+
+.courses-heading {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.courses-intro {
+  color: var(--text-dim);
+  max-width: 56ch;
+  margin: 0.5rem 0 1.1rem;
+  font-size: 0.92rem;
+}
+
+.courses-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.course-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  min-width: 0;
+  padding: 1.2rem 1.3rem;
+  background: var(--bg-raised);
+}
+
+.course-status {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+
+.course-card h4 {
+  font-family: var(--font-display);
+  font-size: 1.05rem;
+  font-weight: 500;
+  line-height: 1.3;
+}
+
+.course-card .issuer {
+  color: var(--text-faint);
+  font-size: 0.84rem;
+  line-height: 1.4;
 }
 
 .cert-featured {
@@ -654,24 +837,98 @@
   color: var(--accent-dim);
 }
 
-.publication-entry {
+.publication-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  margin-bottom: 2.2rem;
+}
+
+.publication-head .section-intro {
+  max-width: 58ch;
+}
+
+.publication-head .orcid-badge {
+  margin-top: 0;
+}
+
+.publication-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.publication-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  padding: clamp(1.4rem, 3vw, 1.9rem);
   background: var(--bg-raised);
-  padding: clamp(1.5rem, 3vw, 2rem);
 }
 
-.publication-entry .eyebrow {
-  display: block;
-  margin-bottom: 0.7rem;
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--text-faint);
 }
 
-.publication-entry h3 {
-  font-size: 1.15rem;
-  max-width: 44ch;
+.pub-type {
+  padding: 0.2rem 0.5rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent);
+  background: var(--accent-tint);
 }
 
-.publication-entry p {
+.pub-type-review,
+.pub-type-preprint {
+  color: var(--accent);
+}
+
+.pub-venue {
   color: var(--text-dim);
-  margin-top: 0.8rem;
+}
+
+.pub-date {
+  white-space: nowrap;
+}
+
+.pub-field {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-faint);
+}
+
+.pub-title {
+  font-size: clamp(1.05rem, 1.8vw, 1.24rem);
+  max-width: 60ch;
+  line-height: 1.3;
+}
+
+.pub-authors {
+  color: var(--text-dim);
+  font-size: 0.9rem;
+}
+
+.pub-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.4rem;
+  margin-top: 0.4rem;
+}
+
+.pub-links .external-link {
+  min-height: 44px;
+  align-items: center;
+  overflow-wrap: anywhere;
 }
 
 .outside-layout {
@@ -910,6 +1167,12 @@
 }
 
 @media (max-width: 760px) {
+  .project-grid,
+  .skill-groups,
+  .courses-grid {
+    grid-template-columns: 1fr;
+  }
+
   .project-row,
   .path-entry {
     grid-template-columns: 1fr;
@@ -1047,5 +1310,17 @@
 
   .footer-links {
     justify-content: flex-start;
+  }
+
+  .footer-links a,
+  .footer-top {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  .orcid-badge {
+    flex-wrap: wrap;
+    max-width: 100%;
   }
 }

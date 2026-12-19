@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react'
 import emailjs from '@emailjs/browser'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
-import { emailjsConfig } from '../data/emailjs.js'
+import { emailjsConfig, isEmailjsConfigured } from '../data/emailjs.js'
 import { links } from '../data/links.js'
 
 const emptyForm = {
@@ -26,6 +26,12 @@ export function ContactForm() {
 
   const handleSubmit = async (event) => {
     event.preventDefault()
+
+    if (!isEmailjsConfigured) {
+      setStatus({ type: 'error', message: c.unavailable })
+      return
+    }
+
     setLoading(true)
     setStatus(null)
 
@@ -105,13 +111,23 @@ export function ContactForm() {
           />
         </label>
 
+        {!isEmailjsConfigured ? (
+          <p className="form-status error" role="status">
+            {c.unavailable}
+          </p>
+        ) : null}
+
         {status ? (
           <p className={`form-status ${status.type}`} role={status.type === 'error' ? 'alert' : 'status'}>
             {status.message}
           </p>
         ) : null}
 
-        <button type="submit" className="btn btn-solid btn-submit" disabled={loading}>
+        <button
+          type="submit"
+          className="btn btn-solid btn-submit"
+          disabled={loading || !isEmailjsConfigured}
+        >
           {loading ? c.sending : c.send}
         </button>
       </form>

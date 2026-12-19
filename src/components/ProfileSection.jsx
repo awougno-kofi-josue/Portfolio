@@ -32,31 +32,32 @@ export function ProfileSection({ id, registerSection }) {
 
         <div className="profile-aside">
           <Reveal direction="left" delay={0.1} className="quick-facts">
-            {p.quickFacts.map((fact) => (
-              <div className="quick-fact" key={fact.k}>
+            {p.quickFacts.map((fact, i) => (
+              <div className="quick-fact" key={`${fact.k}-${i}`}>
                 <span className="k">{fact.k}</span>
                 <span className="v">{fact.v}</span>
               </div>
             ))}
           </Reveal>
-
         </div>
       </div>
 
       <Reveal className="skills-block" delay={0.15}>
-        <span className="eyebrow">{p.skillsLabel}</span>
-        <ul className="skills-matrix">
-          {p.keySkills.map((skill, i) => (
-            <li className="skill-cell" key={skill.name}>
-              <span className="skill-index">{String(i + 1).padStart(2, '0')}</span>
-              <span className="skill-name">{skill.name}</span>
-              <span className="skill-level">
-                {skill.level}
-                <span className="unit">%</span>
-              </span>
-            </li>
+        <span className="eyebrow">{p.skillGroupsHeading}</span>
+        <div className="skill-groups">
+          {p.skillGroups.map((group) => (
+            <div className="skill-group" key={group.label}>
+              <h3 className="skill-group-label">{group.label}</h3>
+              <ul className="skill-tags">
+                {group.items.map((item) => (
+                  <li className="skill-tag" key={item}>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+            </div>
           ))}
-        </ul>
+        </div>
       </Reveal>
     </section>
   )

@@ -14,6 +14,7 @@ export function ContactLedger({ id, registerSection }) {
     { icon: 'phone', label: c.phoneLabel, value: links.phone, href: `tel:${links.phoneHref}` },
     { icon: 'linkedin', label: c.linkedinLabel, value: 'linkedin.com/in/kofi-yosua-awougno', href: links.linkedin },
     { icon: 'github', label: c.githubLabel, value: 'github.com/awougno-kofi-josue', href: links.github },
+    { icon: 'orcid', label: c.orcidLabel, value: links.orcidId, href: links.orcid },
   ]
 
   return (

@@ -2,6 +2,7 @@ import { motion, useReducedMotion } from 'framer-motion'
 import { useLanguage } from '../i18n/LanguageContext.jsx'
 import { useTypewriter } from '../hooks/useTypewriter.js'
 import { Icon } from './icons/Icon.jsx'
+import { links } from '../data/links.js'
 import headshot from '../assets/images/headshot.jpeg'
 
 const symbols = [
@@ -44,6 +45,7 @@ export function Hero({ onNavigate }) {
             <span className="cursor" />
           </p>
           <h1 className="hero-name">{t.meta.name}</h1>
+          <p className="hero-headline">{t.hero.headline}</p>
           <p className="hero-role">
             <span className="typed-accent">{typed}</span>
             <span aria-hidden="true">&nbsp;</span>
@@ -51,13 +53,25 @@ export function Hero({ onNavigate }) {
           <p className="hero-lede">{t.hero.lede}</p>
 
           <div className="hero-actions">
-            <button type="button" className="btn btn-solid" onClick={() => onNavigate('research')}>
-              {t.hero.ctaResearch}
+            <button type="button" className="btn btn-solid" onClick={() => onNavigate('projects')}>
+              {t.hero.ctaProjects}
             </button>
             <button type="button" className="btn btn-ghost" onClick={() => onNavigate('contact')}>
               {t.hero.ctaContact}
             </button>
           </div>
+
+          <a
+            className="orcid-badge"
+            href={links.orcid}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`${t.hero.orcidLabel}: ${links.orcidId}`}
+          >
+            <Icon name="orcid" size={16} />
+            <span className="orcid-badge-label">{t.hero.orcidLabel}</span>
+            <span className="orcid-badge-id">{links.orcidId}</span>
+          </a>
         </motion.div>
 
         <motion.figure

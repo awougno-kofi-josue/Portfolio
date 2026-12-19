@@ -4,9 +4,9 @@
   --bg-elevated: #15302a;
   --text: #e7ede9;
   --text-dim: #a6b7af;
-  --text-faint: #71847c;
+  --text-faint: #7f948b;
   --accent: #58b2e6;
-  --accent-dim: #3f8fc0;
+  --accent-dim: #4a9ed2;
   --accent-tint: rgba(88, 178, 230, 0.16);
   --accent-contrast: #06141f;
   --danger: #e0a090;
@@ -29,8 +29,8 @@
   --bg-raised: #ffffff;
   --bg-elevated: #e3e8e6;
   --text: #13231d;
-  --text-dim: #4c5c56;
-  --text-faint: #7c8c86;
+  --text-dim: #44534d;
+  --text-faint: #586761;
   --accent: #2c6a91;
   --accent-dim: #1f4f6d;
   --accent-tint: rgba(44, 106, 145, 0.12);

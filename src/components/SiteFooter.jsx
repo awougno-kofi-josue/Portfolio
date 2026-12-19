@@ -30,6 +30,9 @@ export function SiteFooter() {
           <a href={links.github} target="_blank" rel="noreferrer">
             GitHub
           </a>
+          <a href={links.orcid} target="_blank" rel="noreferrer">
+            ORCID
+          </a>
           <button type="button" className="footer-top" onClick={scrollToTop}>
             {f.backToTop}
             <Icon name="arrowUp" size={14} />

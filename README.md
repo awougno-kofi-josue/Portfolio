@@ -36,10 +36,14 @@ npm run preview
 - **Profil** avec faits rapides et index de compétences, sans statistique inventée.
 - **Parcours** en deux blocs, expérience professionnelle et formation, sans rail
   vertical décoratif.
-- **Réalisations** avec un projet de recherche mis en avant et une liste numérotée.
-- **Contact** avec coordonnées directes et formulaire EmailJS.
-- **Certifications** avec aperçu protégé (filigrane, clic droit et glisser-déposer
-  désactivés).
+- **Projets** filtrables par catégorie (Tous, Full-Stack, Data et ML, Recherche),
+  chaque carte indiquant le rôle, le domaine, le problème traité, la stack et les
+  liens réels.
+- **Publications et prépublications** avec dates, contributeurs, DOI, liens PDF et
+  code, ainsi qu'un badge ORCID.
+- **Contact** avec coordonnées directes (dont ORCID) et formulaire EmailJS.
+- **Certifications** avec cours crédités, badges numériques et aperçu protégé
+  (filigrane, clic droit et glisser-déposer désactivés).
 
 ## Structure
 
@@ -49,8 +53,9 @@ npm run preview
 - `src/hooks/useTypewriter.js` : effet machine à écrire utilisé dans la Hero.
 - `src/i18n/` : `LanguageContext.jsx` (FR/EN), `ThemeContext.jsx` (clair/sombre) et
   `translations.js` pour tout le contenu bilingue.
-- `src/data/links.js` : coordonnées et ordre des sections.
-- `src/data/emailjs.js` : identifiants EmailJS du formulaire de contact.
+- `src/data/links.js` : coordonnées, liens (GitHub, Nova Health Tech, ChezmoiTogo,
+  ORCID) et ordre des sections.
+- `src/data/emailjs.js` : lecture des variables d'environnement EmailJS.
 - `src/styles/` : `tokens.css` (palette claire/sombre, typographie), `global.css`,
   `layout.css` (navbar, grille de page) et `sections.css` (styles par section).
 - `src/assets/images/` : portrait, photo de football, illustration de mécanique des
@@ -58,14 +63,17 @@ npm run preview
 
 ## Formulaire de contact
 
-Le formulaire utilise EmailJS. Les identifiants sont dans `src/data/emailjs.js` et
-peuvent être remplacés par des variables d'environnement :
+Le formulaire utilise EmailJS. Aucun identifiant n'est versionné : les valeurs sont
+lues uniquement depuis des variables d'environnement (build-time) :
 
 ```bash
 VITE_EMAILJS_PUBLIC_KEY=...
 VITE_EMAILJS_SERVICE_ID=...
 VITE_EMAILJS_TEMPLATE_ID=...
 ```
+
+Sans ces variables, le formulaire affiche un message d'indisponibilité et renvoie
+vers l'email direct.
 
 Le template EmailJS doit accepter les variables `to_email`, `from_name`, `reply_to`,
 `subject` et `message`. Le destinataire est repris de `links.email` dans

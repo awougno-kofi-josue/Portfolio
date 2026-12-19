@@ -78,8 +78,8 @@
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   color: var(--text-dim);
   transition: color 160ms var(--ease), background 160ms var(--ease);
 }
@@ -168,6 +168,21 @@
     display: inline-flex;
   }
 
+  .icon-toggle {
+    width: 44px;
+    height: 44px;
+  }
+
+  .lang-pill {
+    padding: 0 0.75rem;
+  }
+
+  .navbar-link {
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+  }
+
   .navbar-inner {
     gap: 1rem;
   }
@@ -209,11 +224,11 @@
 @media (max-width: 400px) {
   .navbar-logo {
     font-size: 0.82rem;
+    display: none;
   }
 
-  .icon-toggle {
-    width: 32px;
-    height: 32px;
+  .navbar-inner {
+    gap: 0.4rem;
   }
 
   .lang-pill {

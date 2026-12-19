@@ -45,6 +45,20 @@ export function CertificationLedger({ id, registerSection }) {
       <SectionHeading index="05" title={c.heading} />
       <p className="cert-intro">{c.intro}</p>
 
+      <div className="courses-block">
+        <h3 className="courses-heading">{c.coursesHeading}</h3>
+        <p className="courses-intro">{c.coursesIntro}</p>
+        <div className="courses-grid">
+          {c.courses.map((course, i) => (
+            <Reveal as="article" className="course-card" key={course.title} delay={i * 0.06}>
+              <span className="course-status">{course.status}</span>
+              <h4>{course.title}</h4>
+              <p className="issuer">{course.issuer}</p>
+            </Reveal>
+          ))}
+        </div>
+      </div>
+
       <Reveal as="div" className="cert-featured">
         <div>
           <div className="cert-featured-media">
