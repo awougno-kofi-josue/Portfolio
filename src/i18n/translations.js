@@ -200,7 +200,7 @@ export const translations = {
           problem:
             'Les produits de santé numérique exigent des parcours web, mobile et d\u2019interopérabilité fiables. Je mène l\u2019architecture logicielle et le développement produit qui relient ces briques.',
           stack: 'React, React Native, FastAPI, interopérabilité des données',
-          links: [{ label: 'Visiter Nova Health Tech', url: 'https://novahealthtech.com' }],
+          links: [{ label: 'Visiter Nova Health Tech', url: 'https://nova-health-tech.com' }],
         },
         {
           title: 'ChezmoiTogo',
@@ -668,7 +668,7 @@ export const translations = {
           problem:
             'Digital health products need reliable web, mobile, and data interoperability workflows. I lead the software architecture and product development that connect those pieces.',
           stack: 'React, React Native, FastAPI, data interoperability',
-          links: [{ label: 'Visit Nova Health Tech', url: 'https://novahealthtech.com' }],
+          links: [{ label: 'Visit Nova Health Tech', url: 'https://nova-health-tech.com' }],
         },
         {
           title: 'ChezmoiTogo',
